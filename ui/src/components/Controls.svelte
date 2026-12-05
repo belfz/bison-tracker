@@ -10,12 +10,14 @@
     canGoNext,
     onPrev,
     onNext,
+    onNow,
   }: {
     entry: Entry
     canGoPrev: boolean
     canGoNext: boolean
     onPrev: () => void
     onNext: () => void
+    onNow: () => void
   } = $props()
 
   let controlsEl: HTMLDivElement
@@ -30,6 +32,9 @@
   <button disabled={!canGoPrev} onclick={onPrev} title="Previous snapshot">&larr; Prev</button>
   <SnapshotInfo {entry} />
   <button disabled={!canGoNext} onclick={onNext} title="Next snapshot">Next &rarr;</button>
+  <button class="now" disabled={!canGoNext} onclick={onNow} title="Return to the latest snapshot">
+    Now
+  </button>
 </div>
 
 <style>
@@ -38,7 +43,7 @@
     bottom: 32px;
     left: 50%;
     transform: translateX(-50%);
-    width: 460px;
+    width: min(520px, calc(100% - 16px));
     z-index: 1000;
     background: white;
     border-radius: 10px;
@@ -76,6 +81,18 @@
     cursor: not-allowed;
   }
 
+  .controls .now {
+    background: #eaf3ee;
+    color: #1b4332;
+  }
+  .controls .now:hover:not(:disabled) {
+    background: #d7e9de;
+  }
+  .controls .now:disabled {
+    background: #f2f2f2;
+    color: #777;
+  }
+
   @media (max-width: 480px) {
     .controls {
       width: auto;
@@ -89,7 +106,9 @@
     }
 
     .controls button {
-      padding: 12px 14px;
+      padding: 12px 10px;
+      font-size: 14px;
+      min-height: 44px;
     }
   }
 </style>

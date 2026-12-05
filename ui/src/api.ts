@@ -14,6 +14,7 @@ export async function fetchBatch(beforeId?: number): Promise<{
       ? `${API_BASE}/api/snapshots/recent?limit=${BATCH_SIZE}&before=${beforeId}`
       : `${API_BASE}/api/snapshots/recent?limit=${BATCH_SIZE}`
   const res = await fetch(url)
+  if (!res.ok) throw new Error("Failed to load snapshot history")
   const batch: Entry[] = await res.json()
   return {
     entries: batch,
